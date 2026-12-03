@@ -30,6 +30,11 @@ export type MarkdownProps = {
     components?: Components;
     copyLabel?: string;
     copiedLabel?: string;
+    /**
+     * Elements to render. Defaults to {@link allowedElements}.
+     * A custom list removes every other element and its text. The default list unwraps them instead.
+     */
+    allowedElements?: readonly string[];
 };
 
 type Props<T extends keyof React.JSX.IntrinsicElements> = React.ComponentProps<T> & { node?: unknown };
@@ -67,6 +72,7 @@ export const Markdown = ({
     components,
     copyLabel = defaultCopyLabel,
     copiedLabel = defaultCopiedLabel,
+    allowedElements: allowedElementsOverride,
 }: MarkdownProps) => {
     if (!children) return null;
 
@@ -109,8 +115,8 @@ export const Markdown = ({
     return (
         <div className={cn(styles.markdown, className)}>
             <ReactMarkdown
-                allowedElements={allowedElements}
-                unwrapDisallowed
+                allowedElements={[...(allowedElementsOverride ?? allowedElements)]}
+                unwrapDisallowed={allowedElementsOverride === undefined}
                 remarkPlugins={[remarkGfm, remarkStripFootnotes]}
                 components={{
                     ...baseComponents,
