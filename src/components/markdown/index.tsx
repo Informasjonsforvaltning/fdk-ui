@@ -14,8 +14,9 @@ import {
     TableHeaderCell,
     TableRow,
 } from '@digdir/designsystemet-react';
+import type { LocaleCodes } from '../core/locale';
 import { allowedElements } from './allowed-elements';
-import CodeBlock, { defaultCopiedLabel, defaultCopyLabel } from './code-block';
+import CodeBlock from './code-block';
 import { remarkStripFootnotes } from './remark-strip-footnotes';
 import styles from './styles.module.scss';
 
@@ -28,8 +29,7 @@ export type MarkdownProps = {
     children?: string | null;
     className?: string;
     components?: Components;
-    copyLabel?: string;
-    copiedLabel?: string;
+    locale?: LocaleCodes;
     /**
      * Elements to render. Defaults to {@link allowedElements}.
      * A custom list removes every other element and its text. The default list unwraps them instead.
@@ -70,8 +70,7 @@ export const Markdown = ({
     children,
     className,
     components,
-    copyLabel = defaultCopyLabel,
-    copiedLabel = defaultCopiedLabel,
+    locale,
     allowedElements: allowedElementsOverride,
 }: MarkdownProps) => {
     if (!children) return null;
@@ -94,8 +93,7 @@ export const Markdown = ({
         return (
             <CodeBlock
                 language={language}
-                copyLabel={copyLabel}
-                copiedLabel={copiedLabel}
+                locale={locale}
             >
                 {text}
             </CodeBlock>

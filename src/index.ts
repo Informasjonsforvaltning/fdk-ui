@@ -1,6 +1,7 @@
 export * from './components/app-bar';
 export * from './components/org-logo';
 export { default as CopyButton } from './components/copy-button';
+export type { LocaleCodes } from './components/core/locale';
 export { default as HStack } from './components/hstack';
 export { default as VStack } from './components/vstack';
 export { HelpText } from './components/helptext';

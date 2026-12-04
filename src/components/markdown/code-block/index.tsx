@@ -3,24 +3,16 @@
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import vscDarkPlus from 'react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus.js';
 import CopyButton from '../../copy-button';
+import type { LocaleCodes } from '../../core/locale';
 import styles from './styles.module.scss';
-
-export const defaultCopyLabel = 'Kopier';
-export const defaultCopiedLabel = 'Kopiert!';
 
 export type CodeBlockProps = {
     children: string;
     language?: string;
-    copyLabel?: string;
-    copiedLabel?: string;
+    locale?: LocaleCodes;
 };
 
-const CodeBlock = ({
-    children,
-    language,
-    copyLabel = defaultCopyLabel,
-    copiedLabel = defaultCopiedLabel,
-}: CodeBlockProps) => {
+const CodeBlock = ({ children, language, locale }: CodeBlockProps) => {
     return (
         <div
             className={styles.wrapper}
@@ -28,11 +20,10 @@ const CodeBlock = ({
         >
             <div className={styles.copyButton}>
                 <CopyButton
-                    copyLabel={copyLabel}
-                    copiedLabel={copiedLabel}
+                    locale={locale}
                     copyOnClick={children}
                     data-color-scheme='dark'
-                    variant="tertiary"
+                    variant='tertiary'
                     icon
                 />
             </div>
