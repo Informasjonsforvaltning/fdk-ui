@@ -18,11 +18,7 @@ export const Primary: Story = {
     },
     render: () => (
         <div style={{ padding: '1rem' }}>
-            <CopyButton
-                copyLabel={'Kopier'}
-                copiedLabel={'Kopiert!'}
-                copyOnClick={'Tekst å kopiere'}
-            />
+            <CopyButton copyOnClick={'Tekst å kopiere'} />
         </div>
     ),
 };
