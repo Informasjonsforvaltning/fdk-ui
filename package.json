@@ -78,7 +78,7 @@
     "storybook": "^10.6.4",
     "terser": "^5.46.2",
     "typescript": "^6.0.3",
-    "vite": "^8.1.6",
+    "vite": "^8.3.7",
     "vitest": "^4.1.10"
   },
   "dependencies": {
@@ -98,7 +98,7 @@
     "glob": "^14.0.6",
     "minimatch": "^11.0.8",
     "postcss": "^8.5.18",
-    "vite": "^8.1.6",
+    "vite": "^8.3.7",
     "tar": "^8.0.2",
     "immutable": "^5.1.8",
     "@babel/core": "^7.29.6",
